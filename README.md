@@ -11,6 +11,8 @@ The last upstream commit that was backported is recorded in [`.actions-toolkit-s
 go get github.com/actions-go/toolkit
 ```
 
+Releases are listed in the [CHANGELOG](CHANGELOG.md). The minor version follows the major version of `@actions/core` (`v0.3.x` matches `@actions/core` 3.x); the versions of the JavaScript packages each release is compared with are in the changelog.
+
 CI runs the tests on Linux, macOS and Windows with the last four Go releases (currently 1.23, 1.24, 1.25 and 1.26; see [ci.yml](.github/workflows/ci.yml)). `go.mod` declares the oldest of them (`go 1.23.0`), and CI sets `GOTOOLCHAIN=local` so each matrix leg really runs that release. Dependencies are therefore kept at the newest versions that still build on that oldest release.
 
 To start a new action, use the [go-action-template](https://github.com/tjamet/go-action-template).
@@ -53,7 +55,7 @@ Not ported yet: download retries (marked `TODO` in `DownloadTool`).
 
 ### [github](github)
 
-A [go-github](https://github.com/google/go-github) client (v42) authenticated from `GITHUB_TOKEN`, or from the `github-token` or `token` input, plus the workflow context. [GoDoc](https://godoc.org/github.com/actions-go/toolkit/github).
+A [go-github](https://github.com/google/go-github) client (v74) authenticated from `GITHUB_TOKEN`, or from the `github-token` or `token` input, plus the workflow context. [GoDoc](https://godoc.org/github.com/actions-go/toolkit/github).
 
 - `github.GitHub` is a ready-to-use client; `github.NewClient()` builds a new one. It targets GitHub Enterprise when `GITHUB_SERVER_URL` is not `https://github.com`, and adds the `ACTIONS_ORCHESTRATION_ID` tag to the user agent.
 - `github.ParseActionEnv()` returns the run context (repo, event name, SHA, ref, actor, payload and so on) from the runner environment.
