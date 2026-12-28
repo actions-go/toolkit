@@ -32,7 +32,7 @@ fi
 
 # List commits that changed relevant packages since our tracked SHA
 git -C /tmp/actions-toolkit-upstream log --oneline "$TRACKED_SHA".."$UPSTREAM_HEAD" \
-  -- packages/core/ packages/github/ packages/cache/ 2>&1
+  -- packages/core/ packages/github/ packages/tool-cache/ 2>&1
 ```
 
 If there are **no new commits**, print "Already up to date at $TRACKED_SHA" and stop.
@@ -43,7 +43,7 @@ For each relevant commit, examine the diff to understand what new functionality 
 
 ```bash
 git -C /tmp/actions-toolkit-upstream diff "$TRACKED_SHA".."$UPSTREAM_HEAD" \
-  -- packages/core/src/ packages/github/src/ 2>&1
+  -- packages/core/src/ packages/github/src/ packages/tool-cache/src/ 2>&1
 ```
 
 Focus on:
@@ -51,7 +51,7 @@ Focus on:
 - **New source files** (e.g. `packages/core/src/platform.ts`)
 - **New constants or types** exported from any package
 - **New context fields** in `packages/github/src/context.ts`
-- Changes to **`packages/cache/`** that affect the tool-cache API
+- Changes to **`packages/tool-cache/`**, which the Go `cache` package ports (not `packages/cache/`)
 
 **Ignore**: TypeScript-specific changes (types, generics syntax), build tooling, dependency bumps, tests.
 
@@ -84,6 +84,7 @@ For each meaningful upstream change, implement the equivalent in Go following th
 | `packages/core/src/path-utils.ts` | `core/path.go` |
 | `packages/core/src/platform.ts` | `core/platform.go` |
 | `packages/github/src/context.ts` | `github/context.go` |
+| `packages/tool-cache/src/*.ts` | `cache/*.go` |
 
 ### Style rules
 
